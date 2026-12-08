@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:demo;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    show-sql: true         # 🔑 печатает SQL в лог — главный инструмент лекции
+    properties:
+      hibernate:
+        format_sql: true
+        # default_batch_fetch_size здесь НЕ включён намеренно:
+        # он пакетом подгружает ленивые связи и «чинит» N+1, а блок 4 сценария
+        # как раз показывает N+1 живьём (см. раздел 9 лекции)
+    hibernate:
+      ddl-auto: create-drop # ⚠️ ТОЛЬКО для разработки/демо, не для prod!
+
+logging:
+  level:
+    # SQL печатает только show-sql (одна строка на запрос — удобно считать в блоке 4).
+    # Логгер org.hibernate.SQL специально не включён: с ним каждый запрос виден дважды.
+    org.hibernate.orm.jdbc.bind: trace  # показывает значения параметров
